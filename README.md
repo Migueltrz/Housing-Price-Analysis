@@ -315,15 +315,157 @@ This enables the model to capture **interactions between housing features**.
 
 ---
 
-# Results
+# 14. Results 
 
-Key findings from the analysis:
+The exploratory analysis and regression models reveal several important patterns in the housing dataset.
 
-- Living area is one of the strongest predictors of price
-- Location significantly affects housing values
-- Property grade strongly influences price
-- Polynomial models capture nonlinear relationships
+## Key Predictive Variables
 
+The correlation analysis and scatter plots indicate that some variables have a stronger influence on housing price:
+
+### Living Area (`sqft_living`)
+
+One of the strongest predictors of price is the **living area of the property**.
+
+Scatter plots show a clear positive trend:
+
+- larger houses generally have higher prices
+- price growth is not perfectly linear
+- large houses exhibit greater price variability
+
+This suggests that while size strongly influences price, other factors also play a role.
+
+---
+
+### Property Grade
+
+The **grade variable**, which represents construction quality and design level, also shows a strong relationship with price.
+
+Higher grade houses tend to have:
+
+- better construction materials
+- improved architectural design
+- higher market value
+
+Scatter plots indicate that houses with higher grade categories consistently appear in higher price ranges.
+
+---
+
+### Geographic Location
+
+The geographic visualization of prices using **latitude and longitude** reveals spatial clustering.
+
+Observations include:
+
+- expensive properties tend to concentrate in specific geographic areas
+- location strongly influences housing price
+- certain regions display higher average property values
+
+This confirms that **real estate value is strongly location-dependent**.
+
+---
+
+## Distribution of Housing Prices
+
+The histogram of housing prices shows a **right-skewed distribution**.
+
+Key observations:
+
+- most houses fall within a moderate price range
+- a small number of houses have extremely high prices
+- these high-value properties act as outliers
+
+Such distributions are common in real estate markets where luxury properties form a small but high-value segment.
+
+---
+
+## Effect of Outliers
+
+Outliers were identified using the **Interquartile Range (IQR) method**.
+
+Removing extreme values helps:
+
+- stabilize regression models
+- reduce prediction bias
+- improve interpretability of relationships between variables
+
+Outlier removal is particularly important in regression models because extreme values can disproportionately influence the model coefficients.
+
+---
+
+## Model Behavior
+
+Several regression models were implemented to understand the relationship between housing features and price.
+
+### Linear Regression
+
+The simple linear regression model uses **living area as the primary predictor**.
+
+This model demonstrates that:
+
+- house size alone explains a large portion of price variation
+- the relationship between size and price is generally positive
+
+However, price variation still exists for houses of similar sizes due to additional factors.
+
+---
+
+### Polynomial Regression
+
+Polynomial regression introduces nonlinear relationships between variables.
+
+This allows the model to capture:
+
+- curved relationships between size and price
+- more complex interactions between housing characteristics
+
+Polynomial models often provide improved flexibility but may introduce overfitting if the model becomes too complex.
+
+---
+
+### Multiple Linear Regression
+
+Including multiple predictors significantly improves the model's explanatory power.
+
+Features used include:
+
+- living area
+- grade
+- geographic location
+- number of bedrooms and bathrooms
+- waterfront presence
+- view quality
+
+Combining these variables allows the model to better approximate the real housing market dynamics.
+
+---
+
+## Overall Insights
+
+From the analysis we can conclude:
+
+- **House size is one of the strongest predictors of price**
+- **Location plays a crucial role in determining property value**
+- **Construction quality strongly affects market price**
+- **Multiple features are required to model housing prices accurately**
+
+Simple models capture general trends, while multivariable models provide a more realistic representation of housing price behavior.
+
+---
+
+## Limitations
+
+Although the regression models capture important relationships, several limitations remain:
+
+- housing prices depend on many external factors not included in the dataset
+- economic conditions and market trends are not modeled
+- nonlinear interactions between variables may require more advanced models
+
+Future improvements could include:
+
+- Random Forest regression
+- Gradient boosting models
+- Neural network approaches
 ---
 
 # How to Run the Project
