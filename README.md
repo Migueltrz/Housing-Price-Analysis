@@ -315,7 +315,7 @@ This enables the model to capture **interactions between housing features**.
 
 ---
 
-# 14. Results 
+#  Results 
 
 The exploratory analysis and regression models reveal several important patterns in the housing dataset.
 
